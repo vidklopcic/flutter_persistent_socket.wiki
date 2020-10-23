@@ -22,6 +22,8 @@ MyAuthController authenticationController = MyAuthController();
 
 Default `login-token` message is cached for 1 year. To load the cached token message, call `await authenticationController.init()` before the app starts. From here on, we can check whether we are logged in using `socketApi.authenticated.val` or listen to its changes by subscribing to the `socketApi.authenticated.changes` stream.
 
+To **logout** the user, just set the `socketApi.setAuth(null)`.
+
 # Listening to a message
 It is recommended to use the `listen` helper from the `SubscriptionsMixin` in `gm5_utils` package, because it handles the casts for you (`stream.listen((item) => callback(item as T)` where T is the type of the `message` argument in the handler function). It is also convenient that subscription objects are automatically stored, so you can only call `cancelSubscriptions()` in the `dispose` method of the widget / class to cancel all subscriptions. 
 
