@@ -60,5 +60,5 @@ socketApi.fireFromCache(message,
 
 # Sending a message
 ```Dart
-socketApi.sendMessage(TxLoadReport(TxLoadReport.newProto..reportId = reportId));
+socketApi.sendMessage(TxLoadReport.create((data) => data..reportId = reportId));
 ```
