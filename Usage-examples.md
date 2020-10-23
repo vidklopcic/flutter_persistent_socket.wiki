@@ -93,7 +93,8 @@ To invalidate specific message type call
 database.socketRxEventDao.invalidateCacheForMessageType(RxMessage());
 ```
 
-To invalidate message based on a `cacheUuid`, that depends on defined `client cache_keys` and `messageType`, call ```Dart
+To invalidate message based on a `cacheUuid`, that depends on defined `client cache_keys` and `messageType`, call 
+```Dart
 database.socketRxEventDao.invalidateCacheForCacheUuid(filterMessage);
 ```
 
