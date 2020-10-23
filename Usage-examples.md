@@ -62,3 +62,21 @@ socketApi.fireFromCache(message,
 ```Dart
 socketApi.sendMessage(TxLoadReport.create((data) => data..reportId = reportId));
 ```
+
+# Listening to a message using generated provider
+This will fetch the last received value and update whenever new message is received. 
+```Dart
+final user = context.watch<RxUserProfile>();
+```
+
+In order to setup generated providers add them above the MaterialApp 
+
+```Dart
+import 'messages.dart';
+import 'package:flutter_persistent_socket/messages.dart' as fps;
+
+MultiProvider(
+  providers: getMessageProviders(socketApi) + fps.getMessageProviders(socketApi),
+  child: MyApp(),
+),
+```
