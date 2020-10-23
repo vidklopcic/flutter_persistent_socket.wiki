@@ -20,6 +20,40 @@ class MyAuthController extends AuthenticationController {
 MyAuthController authenticationController = MyAuthController();
 ```
 
+Default `login-token` message is cached for 1 year. To load the cached token message, call `await authenticationController.init()` before the app starts. From here on, we can check whether we are logged in using `socketApi.authenticated.val` or listen to its changes by subscribing to the `socketApi.authenticated.changes` stream.
+
 # Listening to a message
+It is recommended to use the `listen` helper from the `SubscriptionsMixin` in `gm5_utils` package, because it handles the casts for you (`stream.listen((item) => callback(item as T)` where T is the type of the `message` argument in the handler function). It is also convenient that subscription objects are automatically stored, so you can only call `cancelSubscriptions()` in the `dispose` method of the widget / class to cancel all subscriptions. 
+
 ``` Dart
+listen(socketApi.getMessageHandler(RxShowDialog()), _showDialog);
+void _showDialog(RxShowDialog message) {
+    // handle the message
+}
+```
+
+# Loading cached messages
+In order to fire the cached messages from cache, you need to call
+```Dart
+int nMessagesSent = await socketApi.fireFromCache(RxDynamicForm());
+```
+
+You might want to load only a specific instance of the cached message (eg. only the one that was cached using a specific `id` and `kind` value)
+``` Dart
+socketApi.fireFromCache(RxDynamicForm()
+      ..data.carEntryId = car.id
+      ..data.kind = kind
+);
+```
+**In order for this to work, cache keys must include the `carEntryId` and `kind` parameters!**
+
+If you need more control of the filtering, you can specify the `filter` parameter and get access to the raw SQL query. Make sure you import the `import 'package:moor/moor.dart';` package!
+``` Dart
+final message = RxDynamicFieldValue();
+socketApi.fireFromCache(message,
+  filter: (q) => q
+  ..where(
+    (table) => message.cacheKeys.myCacheKey.realField(table).isSmallerThan(someValue)
+  )
+);
 ```
