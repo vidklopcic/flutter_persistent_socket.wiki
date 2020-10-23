@@ -82,10 +82,22 @@ MultiProvider(
 ```
 
 # Invalidate cache
-To invalidate entire cache just call `database.socketRxEventDao.invalidateCache();` (if user logs out, the `AuthenticationController` does this automatically`).
+To invalidate entire cache just call. 
+```Dart
+database.socketRxEventDao.invalidateCache();
+```
+If user logs out, the `AuthenticationController` does this automatically`.
 
-To invalidate specific message type call `database.socketRxEventDao.invalidateCacheForMessageType(RxMessage());`
+To invalidate specific message type call 
+```Dart
+database.socketRxEventDao.invalidateCacheForMessageType(RxMessage());
+```
 
-To invalidate message based on a `cacheUuid`, that depends on defined `client cache_keys` and `messageType`, call `database.socketRxEventDao.invalidateCacheForCacheUuid(filterMessage);`
+To invalidate message based on a `cacheUuid`, that depends on defined `client cache_keys` and `messageType`, call ```Dart
+database.socketRxEventDao.invalidateCacheForCacheUuid(filterMessage);
+```
 
-To invalidate using custom SQL query, use `database.socketRxEventDao.invalidateCache((q) => q..where((table) => ...));`
+To invalidate using custom SQL query, use 
+```Dart
+database.socketRxEventDao.invalidateCache((q) => q..where((table) => ...));
+```
