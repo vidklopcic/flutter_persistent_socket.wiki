@@ -80,3 +80,12 @@ MultiProvider(
   child: MyApp(),
 ),
 ```
+
+# Invalidate cache
+To invalidate entire cache just call `database.socketRxEventDao.invalidateCache();` (if user logs out, the `AuthenticationController` does this automatically`).
+
+To invalidate specific message type call `database.socketRxEventDao.invalidateCacheForMessageType(RxMessage());`
+
+To invalidate message based on a `cacheUuid`, that depends on defined `client cache_keys` and `messageType`, call `database.socketRxEventDao.invalidateCacheForCacheUuid(filterMessage);`
+
+To invalidate using custom SQL query, use `database.socketRxEventDao.invalidateCache((q) => q..where((table) => ...));`
