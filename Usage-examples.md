@@ -86,7 +86,7 @@ To invalidate entire cache just call.
 ```Dart
 database.socketRxEventDao.invalidateCache();
 ```
-If user logs out, the `AuthenticationController` does this automatically`.
+If user logs out, the `AuthenticationController` does this automatically.
 
 To invalidate specific message type call 
 ```Dart
