@@ -4,7 +4,7 @@ Messages must be defined in `.proto` files under the `proto` directory. **Filena
 ## Options
 Custom message options are defined in the `/* ... */` comment immediately before the message definition. If the option is only relevant for the client, the parameter is prefixed with `client` keyword.
 **COMMON OPTIONS**
-- `type = '<value'` - specifies the type of the message
+- `type = '<value>'` - specifies the type of the message
 - `origin = client` or `origin = server` - tells the generator whether to make a Tx or Rx class
 
 **CLIENT OPTIONS**
