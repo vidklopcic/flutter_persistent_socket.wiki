@@ -2,6 +2,7 @@
 ```
 brew install protobuf
 sudo pip3 install "betterproto[compiler]"
+flutter pub global activate protoc_plugin
 ```
 
 ## Installation
