@@ -48,7 +48,8 @@ List<RxNotification> notification = await socketApi.getFromCache(RxNotification(
 ```
 
 **FILTERING**
-You might want to load only a specific instance of the cached message (eg. only the one that was cached using a specific `id` and `kind` value)
+
+You might want to load only a specific instance of the cached message (eg. only the one that was cached using a specific `id` and `kind` value). All examples are applicable to `getFromCache` method as well.
 ``` Dart
 socketApi.fireFromCache(RxDynamicForm()
       ..data.carEntryId = car.id
