@@ -35,11 +35,19 @@ void _showDialog(RxShowDialog message) {
 ```
 
 # Loading cached messages
-In order to fire the cached messages from cache, you need to call
+In order to fire the cached messages from cache, you can call `fireFromCache` method, which will dispatch matching Rx messages to all registered handlers.
 ```Dart
 int nMessagesSent = await socketApi.fireFromCache(RxDynamicForm());
 ```
 
+If you want to load messages directly without emitting them to handlers, you can use `getFromCache` method, which returns null if no messages are found, else list of all matching messages.
+```Dart
+// fetch first message or create new if no messages are found
+RxAppState appState = (await socketApi.getFromCache(RxAppState()))?.first ?? RxAppState();
+List<RxNotification> notification = await socketApi.getFromCache(RxNotification())
+```
+
+**FILTERING**
 You might want to load only a specific instance of the cached message (eg. only the one that was cached using a specific `id` and `kind` value)
 ``` Dart
 socketApi.fireFromCache(RxDynamicForm()
